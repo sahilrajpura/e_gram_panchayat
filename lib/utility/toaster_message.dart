@@ -15,7 +15,16 @@ toasterMessage(String message, Color color) {
       snackPosition: SnackPosition.TOP,
       borderRadius: 10,
       message: message,
-      duration: Duration(seconds: 3),
+      messageText: Text(
+        message,
+        style: TextStyle(
+          fontFamily: 'krub',
+          fontWeight: FontWeight.w500,
+          fontSize: Get.height / 47.25,
+          color: light,
+        ),
+      ),
+      duration: Duration(seconds: 2),
     ),
   );
 }
@@ -30,9 +39,9 @@ appProgressBarIndicator() {
           color: Colors.transparent,
         ),
         Center(
-          child: LoadingAnimationWidget.inkDrop(
-            color: primary,
-            size: Get.width / 6,
+          child: LoadingAnimationWidget.fourRotatingDots(
+            color: light,
+            size: Get.height / 10.23,
           ),
         )
       ],

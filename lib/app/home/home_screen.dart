@@ -1,6 +1,7 @@
 import 'package:egrampanchayat/App/home/home_controller.dart';
 import 'package:egrampanchayat/utility/routes.dart';
 import 'package:egrampanchayat/utility/theme.dart';
+import 'package:egrampanchayat/utility/toaster_message.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -10,7 +11,6 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Controller Import
-
     final controller = Get.put(HomeController());
 
     return Scaffold(
@@ -63,7 +63,7 @@ class HomeScreen extends StatelessWidget {
                           'Village (Gram Panchayat)',
                           style: TextStyle(
                             fontFamily: 'krub',
-                            fontSize: 14,
+                            fontSize: Get.height / 54,
                             fontWeight: FontWeight.w500,
                             color: dark,
                           ),
@@ -79,7 +79,7 @@ class HomeScreen extends StatelessWidget {
                             top: Get.height / 75.6,
                           ),
                           width: double.infinity,
-                          height: Get.height / 16.32,
+                          // height: Get.height / 16.32,
                           child: TextField(
                             style: TextStyle(
                               textBaseline: TextBaseline.ideographic,
@@ -129,7 +129,7 @@ class HomeScreen extends StatelessWidget {
                           'Taluka',
                           style: TextStyle(
                             fontFamily: 'krub',
-                            fontSize: 14,
+                            fontSize: Get.height / 54,
                             fontWeight: FontWeight.w500,
                             color: dark,
                           ),
@@ -145,7 +145,7 @@ class HomeScreen extends StatelessWidget {
                             top: Get.height / 75.6,
                           ),
                           width: double.infinity,
-                          height: Get.height / 16.32,
+                          // height: Get.height / 16.32,
                           child: TextField(
                             style: TextStyle(
                               textBaseline: TextBaseline.ideographic,
@@ -195,7 +195,7 @@ class HomeScreen extends StatelessWidget {
                           'District',
                           style: TextStyle(
                             fontFamily: 'krub',
-                            fontSize: 14,
+                            fontSize: Get.height / 54,
                             fontWeight: FontWeight.w500,
                             color: dark,
                           ),
@@ -211,7 +211,7 @@ class HomeScreen extends StatelessWidget {
                             top: Get.height / 75.6,
                           ),
                           width: double.infinity,
-                          height: Get.height / 16.32,
+                          // height: Get.height / 16.32,
                           child: TextField(
                             style: TextStyle(
                               textBaseline: TextBaseline.ideographic,
@@ -261,7 +261,7 @@ class HomeScreen extends StatelessWidget {
                           'Description One',
                           style: TextStyle(
                             fontFamily: 'krub',
-                            fontSize: 14,
+                            fontSize: Get.height / 54,
                             fontWeight: FontWeight.w500,
                             color: dark,
                           ),
@@ -277,7 +277,7 @@ class HomeScreen extends StatelessWidget {
                             top: Get.height / 75.6,
                           ),
                           width: double.infinity,
-                          height: Get.height / 16.32,
+                          // height: Get.height / 16.32,
                           child: TextField(
                             style: TextStyle(
                               textBaseline: TextBaseline.ideographic,
@@ -327,7 +327,7 @@ class HomeScreen extends StatelessWidget {
                           'Description Two',
                           style: TextStyle(
                             fontFamily: 'krub',
-                            fontSize: 14,
+                            fontSize: Get.height / 54,
                             fontWeight: FontWeight.w500,
                             color: dark,
                           ),
@@ -343,7 +343,7 @@ class HomeScreen extends StatelessWidget {
                             top: Get.height / 75.6,
                           ),
                           width: double.infinity,
-                          height: Get.height / 16.32,
+                          // height: Get.height / 16.32,
                           child: TextField(
                             style: TextStyle(
                               textBaseline: TextBaseline.ideographic,
@@ -393,7 +393,7 @@ class HomeScreen extends StatelessWidget {
                           'Description Three',
                           style: TextStyle(
                             fontFamily: 'krub',
-                            fontSize: 14,
+                            fontSize: Get.height / 54,
                             fontWeight: FontWeight.w500,
                             color: dark,
                           ),
@@ -409,7 +409,7 @@ class HomeScreen extends StatelessWidget {
                             top: Get.height / 75.6,
                           ),
                           width: double.infinity,
-                          height: Get.height / 16.32,
+                          // height: Get.height / 16.32,
                           child: TextField(
                             style: TextStyle(
                               textBaseline: TextBaseline.ideographic,
@@ -459,7 +459,7 @@ class HomeScreen extends StatelessWidget {
                           'Description Four',
                           style: TextStyle(
                             fontFamily: 'krub',
-                            fontSize: 14,
+                            fontSize: Get.height / 54,
                             fontWeight: FontWeight.w500,
                             color: dark,
                           ),
@@ -475,7 +475,7 @@ class HomeScreen extends StatelessWidget {
                             top: Get.height / 75.6,
                           ),
                           width: double.infinity,
-                          height: Get.height / 16.32,
+                          // height: Get.height / 16.32,
                           child: TextField(
                             style: TextStyle(
                               textBaseline: TextBaseline.ideographic,
@@ -525,7 +525,7 @@ class HomeScreen extends StatelessWidget {
                           'Cheque / Draft No',
                           style: TextStyle(
                             fontFamily: 'krub',
-                            fontSize: 14,
+                            fontSize: Get.height / 54,
                             fontWeight: FontWeight.w500,
                             color: dark,
                           ),
@@ -541,7 +541,7 @@ class HomeScreen extends StatelessWidget {
                             top: Get.height / 75.6,
                           ),
                           width: double.infinity,
-                          height: Get.height / 16.32,
+                          // height: Get.height / 16.32,
                           child: TextField(
                             style: TextStyle(
                               textBaseline: TextBaseline.ideographic,
@@ -591,7 +591,7 @@ class HomeScreen extends StatelessWidget {
                           'Bank Name',
                           style: TextStyle(
                             fontFamily: 'krub',
-                            fontSize: 14,
+                            fontSize: Get.height / 54,
                             fontWeight: FontWeight.w500,
                             color: dark,
                           ),
@@ -607,7 +607,7 @@ class HomeScreen extends StatelessWidget {
                             top: Get.height / 75.6,
                           ),
                           width: double.infinity,
-                          height: Get.height / 16.32,
+                          // height: Get.height / 16.32,
                           child: TextField(
                             style: TextStyle(
                               textBaseline: TextBaseline.ideographic,
@@ -657,7 +657,7 @@ class HomeScreen extends StatelessWidget {
                           'Date',
                           style: TextStyle(
                             fontFamily: 'krub',
-                            fontSize: 14,
+                            fontSize: Get.height / 54,
                             fontWeight: FontWeight.w500,
                             color: dark,
                           ),
@@ -674,51 +674,49 @@ class HomeScreen extends StatelessWidget {
                               top: Get.height / 75.6,
                             ),
                             width: double.infinity,
-                            height: Get.height / 16.32,
-                            child: Center(
-                              child: TextField(
-                                readOnly: true,
-                                onTap: () => controller.selectDate(context),
-                                style: TextStyle(
-                                  textBaseline: TextBaseline.ideographic,
-                                  fontSize: Get.height / 50.4,
-                                  fontFamily: 'krub',
-                                  color: dark,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                                cursorColor: primary,
-                                decoration: InputDecoration(
-                                  contentPadding: EdgeInsets.only(
-                                    top: Get.height / 75.6,
-                                    bottom: Get.height / 75.6,
-                                    right: 15,
-                                    left: 15,
-                                  ),
-                                  border: InputBorder.none,
-                                  focusedBorder: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(
-                                      Get.height / 54,
-                                    ),
-                                    borderSide: BorderSide(
-                                      color: primary,
-                                    ),
-                                  ),
-                                  suffixIcon: Icon(
-                                    Icons.calendar_month_outlined,
-                                    size: Get.height / 42,
-                                    color: gray300,
-                                  ),
-                                  hintText: 'Select date',
-                                  hintStyle: TextStyle(
-                                    color: gray300,
-                                    fontFamily: 'krub',
-                                    fontSize: Get.height / 57.85,
-                                    fontWeight: FontWeight.w400,
-                                  ),
-                                ),
-                                controller: TextEditingController(
-                                    text: controller.formattedDate.value),
+                            // height: Get.height / 16.32,
+                            child: TextField(
+                              readOnly: true,
+                              onTap: () => controller.selectDate(context),
+                              style: TextStyle(
+                                textBaseline: TextBaseline.ideographic,
+                                fontSize: Get.height / 50.4,
+                                fontFamily: 'krub',
+                                color: dark,
+                                fontWeight: FontWeight.w500,
                               ),
+                              cursorColor: primary,
+                              decoration: InputDecoration(
+                                contentPadding: EdgeInsets.only(
+                                  top: Get.height / 75.6,
+                                  // bottom: Get.height / 75.6,
+                                  right: 15,
+                                  left: 15,
+                                ),
+                                border: InputBorder.none,
+                                focusedBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(
+                                    Get.height / 54,
+                                  ),
+                                  borderSide: BorderSide(
+                                    color: primary,
+                                  ),
+                                ),
+                                suffixIcon: Icon(
+                                  Icons.calendar_month_outlined,
+                                  size: Get.height / 42,
+                                  color: gray300,
+                                ),
+                                hintText: 'Select date',
+                                hintStyle: TextStyle(
+                                  color: gray300,
+                                  fontFamily: 'krub',
+                                  fontSize: Get.height / 57.85,
+                                  fontWeight: FontWeight.w400,
+                                ),
+                              ),
+                              controller: TextEditingController(
+                                  text: controller.formattedDate.value),
                             ),
                           ),
                         ),
@@ -769,103 +767,110 @@ class HomeScreen extends StatelessWidget {
 
           // Footer Tabs
 
-          Padding(
-            padding: EdgeInsets.only(
-              top: Get.height / 37.8,
-              bottom: Get.height / 37.8,
-              left: 25,
-              right: 25,
-            ),
-            child: Row(
-              children: [
-                // Home Tab
-
-                Expanded(
-                  child: GestureDetector(
-                    onTap: () {
-                      Get.offAllNamed(AppRouter.home);
-                    },
-                    child: Container(
-                      height: Get.height / 12.84,
-                      decoration: BoxDecoration(
-                        color: light,
-                        borderRadius: BorderRadius.circular(Get.height / 29.05),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Image.asset(
-                            width: Get.height / 31.5,
-                            'assets/images/home_icon.png',
-                          ),
-                          SizedBox(
-                            width: Get.height / 75.6,
-                          ),
-                          Text(
-                            'Home',
-                            style: TextStyle(
-                              color: primary,
-                              fontSize: Get.height / 42,
-                              fontFamily: 'krub',
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-
-                SizedBox(
-                  width: Get.height / 50.4,
-                ),
-
-                // History Tab
-
-                Expanded(
-                  child: GestureDetector(
-                    onTap: () {
-                      Get.offAllNamed(AppRouter.history);
-                    },
-                    child: Container(
-                      height: Get.height / 12.84,
-                      decoration: BoxDecoration(
-                        color: Colors.transparent,
-                        border: Border.all(
-                          width: 1,
-                          color: light,
-                        ),
-                        borderRadius: BorderRadius.circular(Get.height / 29.05),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Image.asset(
-                            width: Get.height / 31.5,
-                            'assets/images/history_icon.png',
-                          ),
-                          SizedBox(
-                            width: Get.height / 75.6,
-                          ),
-                          Text(
-                            'History',
-                            style: TextStyle(
-                              color: light,
-                              fontSize: Get.height / 42,
-                              fontFamily: 'krub',
-                              fontWeight: FontWeight.w400,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
+          footerTabWidget(),
         ],
       ),
     );
   }
+}
+
+// Footer Tab Widget Design
+
+Widget footerTabWidget() {
+  return Padding(
+    padding: EdgeInsets.only(
+      top: Get.height / 37.8,
+      bottom: Get.height / 37.8,
+      left: 25,
+      right: 25,
+    ),
+    child: Row(
+      children: [
+        // Home Tab
+
+        Expanded(
+          child: GestureDetector(
+            onTap: () {
+              Get.offAllNamed(AppRouter.home);
+            },
+            child: Container(
+              height: Get.height / 12.84,
+              decoration: BoxDecoration(
+                color: light,
+                borderRadius: BorderRadius.circular(Get.height / 29.05),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Image.asset(
+                    width: Get.height / 31.5,
+                    'assets/images/home_icon.png',
+                  ),
+                  SizedBox(
+                    width: Get.height / 75.6,
+                  ),
+                  Text(
+                    'Home',
+                    style: TextStyle(
+                      color: primary,
+                      fontSize: Get.height / 42,
+                      fontFamily: 'krub',
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+
+        SizedBox(
+          width: Get.height / 50.4,
+        ),
+
+        // History Tab
+
+        Expanded(
+          child: GestureDetector(
+            onTap: () {
+              // Get.offAllNamed(AppRouter.history);
+              appProgressBarIndicator();
+            },
+            child: Container(
+              height: Get.height / 12.84,
+              decoration: BoxDecoration(
+                color: Colors.transparent,
+                border: Border.all(
+                  width: 1,
+                  color: light,
+                ),
+                borderRadius: BorderRadius.circular(Get.height / 29.05),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Image.asset(
+                    width: Get.height / 31.5,
+                    'assets/images/history_icon.png',
+                  ),
+                  SizedBox(
+                    width: Get.height / 75.6,
+                  ),
+                  Text(
+                    'History',
+                    style: TextStyle(
+                      color: light,
+                      fontSize: Get.height / 42,
+                      fontFamily: 'krub',
+                      fontWeight: FontWeight.w400,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
 }
