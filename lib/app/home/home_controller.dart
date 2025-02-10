@@ -3,10 +3,15 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 class HomeController extends GetxController {
-  // Date Picker
+  // Checkbox Variable
+  RxBool cashCheckbox = true.obs;
+  RxBool chequeCheckbox = false.obs;
 
+  // Date Picker Variable
   var selectedDate = DateTime.now().obs;
   RxString formattedDate = ''.obs;
+
+  // Select Date Function
 
   void selectDate(BuildContext context) async {
     try {
@@ -28,9 +33,9 @@ class HomeController extends GetxController {
         selectedDate.value = picked;
         formattedDate.value = DateFormat('dd-MM-yyyy').format(picked);
         formattedDate.value = DateFormat('MM-dd-yyyy').format(picked);
-
-        // dateSelectError.value = '';
       }
-    } catch (e) {}
+    } catch (e) {
+      print(e);
+    }
   }
 }

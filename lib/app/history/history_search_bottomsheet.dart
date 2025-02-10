@@ -80,8 +80,8 @@ class HistorySearchBottomSheet extends StatelessWidget {
 
             Padding(
               padding: EdgeInsets.only(
-                left: 20,
-                right: 20,
+                left: Get.width / 18,
+                right: Get.width / 18,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -118,8 +118,8 @@ class HistorySearchBottomSheet extends StatelessWidget {
                       cursorColor: primary,
                       decoration: InputDecoration(
                         contentPadding: EdgeInsets.only(
-                          right: 15,
-                          left: 15,
+                          right: Get.width / 24,
+                          left: Get.width / 24,
                         ),
                         border: InputBorder.none,
                         focusedBorder: OutlineInputBorder(
@@ -152,8 +152,8 @@ class HistorySearchBottomSheet extends StatelessWidget {
 
             Padding(
               padding: EdgeInsets.only(
-                left: 20,
-                right: 20,
+                left: Get.width / 18,
+                right: Get.width / 18,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -195,8 +195,8 @@ class HistorySearchBottomSheet extends StatelessWidget {
                           contentPadding: EdgeInsets.only(
                             top: Get.height / 75.6,
                             // bottom: Get.height / 75.6,
-                            right: 15,
-                            left: 15,
+                            right: Get.width / 24,
+                            left: Get.width / 24,
                           ),
                           border: InputBorder.none,
                           focusedBorder: OutlineInputBorder(
@@ -237,9 +237,9 @@ class HistorySearchBottomSheet extends StatelessWidget {
 
             Padding(
               padding: EdgeInsets.only(
-                left: 20,
-                right: 20,
-                bottom: 15,
+                left: Get.width / 45,
+                right: Get.width / 45,
+                bottom: Get.height / 50.4,
               ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.center,

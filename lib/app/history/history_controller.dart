@@ -3,10 +3,11 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 class HistoryController extends GetxController {
-  // Date Picker
-
+  // Date Picker Variable
   var selectedDate = DateTime.now().obs;
   RxString formattedDate = ''.obs;
+
+  // Select Date Function
 
   void selectDate(BuildContext context) async {
     try {
@@ -28,9 +29,9 @@ class HistoryController extends GetxController {
         selectedDate.value = picked;
         formattedDate.value = DateFormat('dd-MM-yyyy').format(picked);
         formattedDate.value = DateFormat('MM-dd-yyyy').format(picked);
-
-        // dateSelectError.value = '';
       }
-    } catch (e) {}
+    } catch (e) {
+      print(e);
+    }
   }
 }

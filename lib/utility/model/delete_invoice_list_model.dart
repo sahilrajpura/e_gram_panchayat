@@ -100,7 +100,9 @@ void deleteInvoiceListDialog() {
 
             Expanded(
               child: Padding(
-                padding: EdgeInsets.only(right: 20),
+                padding: EdgeInsets.only(
+                  right: Get.width / 18,
+                ),
                 child: GestureDetector(
                   onTap: () {
                     Get.back();

@@ -1,5 +1,5 @@
-import 'package:egrampanchayat/app/history/history_search_bottomsheet.dart';
-import 'package:egrampanchayat/utility/model/delete_invoice_list_model.dart';
+import 'package:egrampanchayat/app/history/history_invoice_list.dart';
+import 'package:egrampanchayat/app/history/history_search_bottomSheet.dart';
 import 'package:egrampanchayat/utility/routes.dart';
 import 'package:egrampanchayat/utility/theme.dart';
 import 'package:flutter/material.dart';
@@ -15,64 +15,18 @@ class HistoryScreen extends StatelessWidget {
       backgroundColor: primary,
       body: Column(
         children: [
-          // Title
+          // Header Design
 
-          Padding(
-            padding: EdgeInsets.only(
-              top: Get.height / 18.57,
-              bottom: Get.height / 31.5,
-              right: 20,
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                SizedBox(),
+          historyHeaderWidget(),
 
-                // Title
-
-                Text(
-                  'History',
-                  style: TextStyle(
-                    color: light,
-                    fontFamily: 'krub',
-                    fontWeight: FontWeight.w700,
-                    fontSize: Get.height / 26.86,
-                  ),
-                ),
-
-                // Filter Search Icon
-
-                GestureDetector(
-                  onTap: () {
-                    Get.bottomSheet(HistorySearchBottomSheet());
-                  },
-                  child: Container(
-                    padding: EdgeInsets.all(8),
-                    width: Get.height / 18.57,
-                    height: Get.height / 18.57,
-                    decoration: BoxDecoration(
-                      color: light.withOpacity(0.2),
-                      borderRadius: BorderRadius.circular(Get.height / 7.58),
-                    ),
-                    child: Image.asset(
-                      width: Get.height / 75.6,
-                      'assets/images/history_filter_icon.png',
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-
-          // History List Box
+          // History List Box Design
 
           Expanded(
             child: Container(
               padding: EdgeInsets.only(
-                left: 20,
-                right: 20,
-                top: Get.height / 75.6,
+                left: Get.width / 18,
+                right: Get.width / 18,
+                top: Get.height / 37.8,
               ),
               width: Get.width,
               decoration: BoxDecoration(
@@ -86,12 +40,14 @@ class HistoryScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              child: ListView(
-                children: [
-                  // Invoice List Design
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    // Invoice List Design
 
-                  invoiceListBox(),
-                ],
+                    HistoryInvoiceList(),
+                  ],
+                ),
               ),
             ),
           ),
@@ -105,775 +61,57 @@ class HistoryScreen extends StatelessWidget {
   }
 }
 
-// Invoice List Box Widget
+// History Header Widget Design
 
-Widget invoiceListBox() {
-  return Column(
-    children: [
-      // Invoice List Box
+Widget historyHeaderWidget() {
+  return Padding(
+    padding: EdgeInsets.only(
+      top: Get.height / 18.57,
+      bottom: Get.height / 31.5,
+      right: Get.width / 18,
+    ),
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        SizedBox(),
 
-      Container(
-        margin: EdgeInsets.only(
-          bottom: Get.height / 37.8,
-        ),
-        padding: EdgeInsets.all(20),
-        decoration: BoxDecoration(
-          color: Color(0xffF2E3F3),
-          borderRadius: BorderRadius.circular(
-            Get.height / 25.02,
+        // Title
+
+        Text(
+          'History',
+          style: TextStyle(
+            color: light,
+            fontFamily: 'krub',
+            fontWeight: FontWeight.w700,
+            fontSize: Get.height / 34.32,
           ),
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Invoice Number
 
-                Expanded(
-                  child: Text(
-                    'Invoice No : 1234',
-                    style: TextStyle(
-                      fontFamily: 'krub',
-                      fontSize: Get.height / 42,
-                      color: dark,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
+        // Filter Search Icon
 
-                // Edit & Delete Icon
-
-                Row(
-                  children: [
-                    // Edit Icon
-
-                    GestureDetector(
-                      onTap: () {},
-                      child: Image.asset(
-                          width: Get.height / 37.8,
-                          'assets/images/edit_icon.png'),
-                    ),
-
-                    // Border Design
-
-                    Container(
-                      height: Get.height / 37.8,
-                      margin: EdgeInsets.only(
-                        left: 8,
-                        right: 8,
-                      ),
-                      decoration: BoxDecoration(
-                        border: Border.all(
-                          width: 1,
-                          color: light.withOpacity(0.6),
-                        ),
-                      ),
-                    ),
-
-                    // Delete Icon
-
-                    GestureDetector(
-                      onTap: () {
-                        deleteInvoiceListDialog();
-                      },
-                      child: Image.asset(
-                          width: Get.height / 37.8,
-                          'assets/images/delete_icon.png'),
-                    ),
-                  ],
-                )
-              ],
+        GestureDetector(
+          onTap: () {
+            Get.bottomSheet(HistorySearchBottomSheet());
+          },
+          child: Container(
+            padding: EdgeInsets.all(8),
+            width: Get.height / 21.4,
+            height: Get.height / 21.4,
+            decoration: BoxDecoration(
+              color: light.withOpacity(0.2),
+              borderRadius: BorderRadius.circular(
+                Get.height / 7.58,
+              ),
             ),
-            SizedBox(
-              height: Get.height / 126,
+            child: Image.asset(
+              width: Get.height / 75.6,
+              'assets/images/history_filter_icon.png',
             ),
-
-            // Date & Time
-
-            Row(
-              children: [
-                Image.asset(
-                  width: Get.height / 37.8,
-                  'assets/images/time_icon.png',
-                ),
-                SizedBox(
-                  width: Get.height / 94.5,
-                ),
-                Text(
-                  '10 Feb 2025',
-                  style: TextStyle(
-                    fontFamily: 'krub',
-                    fontSize: Get.height / 50.4,
-                    color: dark,
-                    fontWeight: FontWeight.w400,
-                  ),
-                ),
-              ],
-            ),
-
-            SizedBox(
-              height: Get.height / 37.8,
-            ),
-
-            // Download Button
-
-            Row(
-              children: [
-                // Invoice Button
-
-                Expanded(
-                  child: GestureDetector(
-                    onTap: () {},
-                    child: Container(
-                      height: Get.height / 16.32,
-                      decoration: BoxDecoration(
-                        color: light,
-                        borderRadius: BorderRadius.circular(Get.height / 47.25),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Image.asset(
-                              width: Get.height / 37.8,
-                              'assets/images/download_icon.png'),
-                          SizedBox(
-                            width: Get.height / 75.6,
-                          ),
-                          Text(
-                            'Invoice',
-                            style: TextStyle(
-                              color: dark.withOpacity(0.5),
-                              fontSize: Get.height / 47.25,
-                              fontFamily: 'krub',
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-
-                SizedBox(
-                  width: Get.height / 63,
-                ),
-
-                // Receipt Button
-
-                Expanded(
-                  child: GestureDetector(
-                    onTap: () {},
-                    child: Container(
-                      height: Get.height / 16.32,
-                      decoration: BoxDecoration(
-                        color: light,
-                        borderRadius: BorderRadius.circular(Get.height / 47.25),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Image.asset(
-                              width: Get.height / 37.8,
-                              'assets/images/download_icon.png'),
-                          SizedBox(
-                            width: Get.height / 75.6,
-                          ),
-                          Text(
-                            'Receipt',
-                            style: TextStyle(
-                              color: dark.withOpacity(0.5),
-                              fontSize: Get.height / 47.25,
-                              fontFamily: 'krub',
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
-
-      // Invoice List Box
-
-      Container(
-        margin: EdgeInsets.only(
-          bottom: Get.height / 37.8,
-        ),
-        padding: EdgeInsets.all(20),
-        decoration: BoxDecoration(
-          color: Color(0xffEAEBDB),
-          borderRadius: BorderRadius.circular(
-            Get.height / 25.02,
           ),
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Invoice Number
-
-                Expanded(
-                  child: Text(
-                    'Invoice No : 12345',
-                    style: TextStyle(
-                      fontFamily: 'krub',
-                      fontSize: Get.height / 42,
-                      color: dark,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-
-                // Edit & Delete Icon
-
-                Row(
-                  children: [
-                    // Edit Icon
-
-                    GestureDetector(
-                      onTap: () {},
-                      child: Image.asset(
-                          width: Get.height / 37.8,
-                          'assets/images/edit_icon.png'),
-                    ),
-
-                    // Border Design
-
-                    Container(
-                      height: Get.height / 37.8,
-                      margin: EdgeInsets.only(
-                        left: 8,
-                        right: 8,
-                      ),
-                      decoration: BoxDecoration(
-                        border: Border.all(
-                          width: 1,
-                          color: light.withOpacity(0.6),
-                        ),
-                      ),
-                    ),
-
-                    // Delete Icon
-
-                    GestureDetector(
-                      onTap: () {
-                        deleteInvoiceListDialog();
-                      },
-                      child: Image.asset(
-                          width: Get.height / 37.8,
-                          'assets/images/delete_icon.png'),
-                    ),
-                  ],
-                )
-              ],
-            ),
-            SizedBox(
-              height: Get.height / 126,
-            ),
-
-            // Date & Time
-
-            Row(
-              children: [
-                Image.asset(
-                  width: Get.height / 37.8,
-                  'assets/images/time_icon.png',
-                ),
-                SizedBox(
-                  width: Get.height / 94.5,
-                ),
-                Text(
-                  '10 Feb 2025',
-                  style: TextStyle(
-                    fontFamily: 'krub',
-                    fontSize: Get.height / 50.4,
-                    color: dark,
-                    fontWeight: FontWeight.w400,
-                  ),
-                ),
-              ],
-            ),
-
-            SizedBox(
-              height: Get.height / 37.8,
-            ),
-
-            // Download Button
-
-            Row(
-              children: [
-                // Invoice Button
-
-                Expanded(
-                  child: GestureDetector(
-                    onTap: () {},
-                    child: Container(
-                      height: Get.height / 16.32,
-                      decoration: BoxDecoration(
-                        color: light,
-                        borderRadius: BorderRadius.circular(Get.height / 47.25),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Image.asset(
-                              width: Get.height / 37.8,
-                              'assets/images/download_icon.png'),
-                          SizedBox(
-                            width: Get.height / 75.6,
-                          ),
-                          Text(
-                            'Invoice',
-                            style: TextStyle(
-                              color: dark.withOpacity(0.5),
-                              fontSize: Get.height / 47.25,
-                              fontFamily: 'krub',
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-
-                SizedBox(
-                  width: Get.height / 63,
-                ),
-
-                // Receipt Button
-
-                Expanded(
-                  child: GestureDetector(
-                    onTap: () {},
-                    child: Container(
-                      height: Get.height / 16.32,
-                      decoration: BoxDecoration(
-                        color: light,
-                        borderRadius: BorderRadius.circular(Get.height / 47.25),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Image.asset(
-                              width: Get.height / 37.8,
-                              'assets/images/download_icon.png'),
-                          SizedBox(
-                            width: Get.height / 75.6,
-                          ),
-                          Text(
-                            'Receipt',
-                            style: TextStyle(
-                              color: dark.withOpacity(0.5),
-                              fontSize: Get.height / 47.25,
-                              fontFamily: 'krub',
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
-
-      // Invoice List Box
-
-      Container(
-        margin: EdgeInsets.only(
-          bottom: Get.height / 37.8,
-        ),
-        padding: EdgeInsets.all(20),
-        decoration: BoxDecoration(
-          color: Color(0xffDFF3E3),
-          borderRadius: BorderRadius.circular(
-            Get.height / 25.02,
-          ),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Invoice Number
-
-                Expanded(
-                  child: Text(
-                    'Invoice No : 12345',
-                    style: TextStyle(
-                      fontFamily: 'krub',
-                      fontSize: Get.height / 42,
-                      color: dark,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-
-                // Edit & Delete Icon
-
-                Row(
-                  children: [
-                    // Edit Icon
-
-                    GestureDetector(
-                      onTap: () {},
-                      child: Image.asset(
-                          width: Get.height / 37.8,
-                          'assets/images/edit_icon.png'),
-                    ),
-
-                    // Border Design
-
-                    Container(
-                      height: Get.height / 37.8,
-                      margin: EdgeInsets.only(
-                        left: 8,
-                        right: 8,
-                      ),
-                      decoration: BoxDecoration(
-                        border: Border.all(
-                          width: 1,
-                          color: light.withOpacity(0.6),
-                        ),
-                      ),
-                    ),
-
-                    // Delete Icon
-
-                    GestureDetector(
-                      onTap: () {
-                        deleteInvoiceListDialog();
-                      },
-                      child: Image.asset(
-                          width: Get.height / 37.8,
-                          'assets/images/delete_icon.png'),
-                    ),
-                  ],
-                )
-              ],
-            ),
-            SizedBox(
-              height: Get.height / 126,
-            ),
-
-            // Date & Time
-
-            Row(
-              children: [
-                Image.asset(
-                  width: Get.height / 37.8,
-                  'assets/images/time_icon.png',
-                ),
-                SizedBox(
-                  width: Get.height / 94.5,
-                ),
-                Text(
-                  '10 Feb 2025',
-                  style: TextStyle(
-                    fontFamily: 'krub',
-                    fontSize: Get.height / 50.4,
-                    color: dark,
-                    fontWeight: FontWeight.w400,
-                  ),
-                ),
-              ],
-            ),
-
-            SizedBox(
-              height: Get.height / 37.8,
-            ),
-
-            // Download Button
-
-            Row(
-              children: [
-                // Invoice Button
-
-                Expanded(
-                  child: GestureDetector(
-                    onTap: () {},
-                    child: Container(
-                      height: Get.height / 16.32,
-                      decoration: BoxDecoration(
-                        color: light,
-                        borderRadius: BorderRadius.circular(Get.height / 47.25),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Image.asset(
-                              width: Get.height / 37.8,
-                              'assets/images/download_icon.png'),
-                          SizedBox(
-                            width: Get.height / 75.6,
-                          ),
-                          Text(
-                            'Invoice',
-                            style: TextStyle(
-                              color: dark.withOpacity(0.5),
-                              fontSize: Get.height / 47.25,
-                              fontFamily: 'krub',
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-
-                SizedBox(
-                  width: Get.height / 63,
-                ),
-
-                // Receipt Button
-
-                Expanded(
-                  child: GestureDetector(
-                    onTap: () {},
-                    child: Container(
-                      height: Get.height / 16.32,
-                      decoration: BoxDecoration(
-                        color: light,
-                        borderRadius: BorderRadius.circular(Get.height / 47.25),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Image.asset(
-                              width: Get.height / 37.8,
-                              'assets/images/download_icon.png'),
-                          SizedBox(
-                            width: Get.height / 75.6,
-                          ),
-                          Text(
-                            'Receipt',
-                            style: TextStyle(
-                              color: dark.withOpacity(0.5),
-                              fontSize: Get.height / 47.25,
-                              fontFamily: 'krub',
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
-
-      // Invoice List Box
-
-      Container(
-        margin: EdgeInsets.only(
-          bottom: Get.height / 37.8,
-        ),
-        padding: EdgeInsets.all(20),
-        decoration: BoxDecoration(
-          color: Color(0xffE3F2FD),
-          borderRadius: BorderRadius.circular(
-            Get.height / 25.02,
-          ),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Invoice Number
-
-                Expanded(
-                  child: Text(
-                    'Invoice No : 12345',
-                    style: TextStyle(
-                      fontFamily: 'krub',
-                      fontSize: Get.height / 42,
-                      color: dark,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-
-                // Edit & Delete Icon
-
-                Row(
-                  children: [
-                    // Edit Icon
-
-                    GestureDetector(
-                      onTap: () {},
-                      child: Image.asset(
-                          width: Get.height / 37.8,
-                          'assets/images/edit_icon.png'),
-                    ),
-
-                    // Border Design
-
-                    Container(
-                      height: Get.height / 37.8,
-                      margin: EdgeInsets.only(
-                        left: 8,
-                        right: 8,
-                      ),
-                      decoration: BoxDecoration(
-                        border: Border.all(
-                          width: 1,
-                          color: light.withOpacity(0.6),
-                        ),
-                      ),
-                    ),
-
-                    // Delete Icon
-
-                    GestureDetector(
-                      onTap: () {
-                        deleteInvoiceListDialog();
-                      },
-                      child: Image.asset(
-                          width: Get.height / 37.8,
-                          'assets/images/delete_icon.png'),
-                    ),
-                  ],
-                )
-              ],
-            ),
-            SizedBox(
-              height: Get.height / 126,
-            ),
-
-            // Date & Time
-
-            Row(
-              children: [
-                Image.asset(
-                  width: Get.height / 37.8,
-                  'assets/images/time_icon.png',
-                ),
-                SizedBox(
-                  width: Get.height / 94.5,
-                ),
-                Text(
-                  '10 Feb 2025',
-                  style: TextStyle(
-                    fontFamily: 'krub',
-                    fontSize: Get.height / 50.4,
-                    color: dark,
-                    fontWeight: FontWeight.w400,
-                  ),
-                ),
-              ],
-            ),
-
-            SizedBox(
-              height: Get.height / 37.8,
-            ),
-
-            // Download Button
-
-            Row(
-              children: [
-                // Invoice Button
-
-                Expanded(
-                  child: GestureDetector(
-                    onTap: () {},
-                    child: Container(
-                      height: Get.height / 16.32,
-                      decoration: BoxDecoration(
-                        color: light,
-                        borderRadius: BorderRadius.circular(Get.height / 47.25),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Image.asset(
-                              width: Get.height / 37.8,
-                              'assets/images/download_icon.png'),
-                          SizedBox(
-                            width: Get.height / 75.6,
-                          ),
-                          Text(
-                            'Invoice',
-                            style: TextStyle(
-                              color: dark.withOpacity(0.5),
-                              fontSize: Get.height / 47.25,
-                              fontFamily: 'krub',
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-
-                SizedBox(
-                  width: Get.height / 63,
-                ),
-
-                // Receipt Button
-
-                Expanded(
-                  child: GestureDetector(
-                    onTap: () {},
-                    child: Container(
-                      height: Get.height / 16.32,
-                      decoration: BoxDecoration(
-                        color: light,
-                        borderRadius: BorderRadius.circular(Get.height / 47.25),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Image.asset(
-                              width: Get.height / 37.8,
-                              'assets/images/download_icon.png'),
-                          SizedBox(
-                            width: Get.height / 75.6,
-                          ),
-                          Text(
-                            'Receipt',
-                            style: TextStyle(
-                              color: dark.withOpacity(0.5),
-                              fontSize: Get.height / 47.25,
-                              fontFamily: 'krub',
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
-    ],
+      ],
+    ),
   );
 }
 
@@ -884,8 +122,8 @@ Widget footerTabWidget() {
     padding: EdgeInsets.only(
       top: Get.height / 37.8,
       bottom: Get.height / 37.8,
-      left: 25,
-      right: 25,
+      left: Get.width / 14.4,
+      right: Get.width / 14.4,
     ),
     child: Row(
       children: [
@@ -979,6 +217,19 @@ Widget noDataFoundWidget() {
     mainAxisAlignment: MainAxisAlignment.center,
     crossAxisAlignment: CrossAxisAlignment.center,
     children: [
+      // Image Icon
+
+      Image.asset(
+        width: Get.height / 3.78,
+        'assets/images/empty_icon.png',
+      ),
+
+      SizedBox(
+        height: Get.height / 50.4,
+      ),
+
+      // Title Text
+
       Text(
         'Currently Empty',
         style: TextStyle(
@@ -989,9 +240,11 @@ Widget noDataFoundWidget() {
         ),
         textAlign: TextAlign.center,
       ),
+
       SizedBox(
-        height: 15,
+        height: Get.height / 50.4,
       ),
+
       Text(
         'No history data available for E-Gram Panchayat. Stay tuned for updates on its evolution, governance, digital transformation, and rural development initiatives.',
         style: TextStyle(
@@ -1010,26 +263,31 @@ Widget noDataFoundWidget() {
 
 Widget invoiceListShimmerWidget() {
   return Column(
-    children: List.generate(7, (index) {
-      return Column(
-        children: [
-          Shimmer.fromColors(
-            baseColor: Colors.grey[300]!,
-            highlightColor: Colors.grey[100]!,
-            child: Container(
-              width: double.infinity,
-              height: 150,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(16),
-                color: Colors.grey[300],
+    children: List.generate(
+      7,
+      (index) {
+        return Column(
+          children: [
+            Shimmer.fromColors(
+              baseColor: Colors.grey[300]!,
+              highlightColor: Colors.grey[100]!,
+              child: Container(
+                width: double.infinity,
+                height: Get.height / 5.04,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(
+                    Get.height / 47.25,
+                  ),
+                  color: Colors.grey[300],
+                ),
               ),
             ),
-          ),
-          SizedBox(
-            height: 15,
-          ),
-        ],
-      );
-    }),
+            SizedBox(
+              height: Get.height / 50.4,
+            ),
+          ],
+        );
+      },
+    ),
   );
 }
