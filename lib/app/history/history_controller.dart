@@ -8,7 +8,6 @@ class HistoryController extends GetxController {
   RxString formattedDate = ''.obs;
 
   // Select Date Function
-
   void selectDate(BuildContext context) async {
     try {
       DateTime today = DateTime.now();
