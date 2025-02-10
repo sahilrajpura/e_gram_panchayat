@@ -45,6 +45,10 @@ class FillUpFormInputWidget extends StatelessWidget {
               width: double.infinity,
               // height: Get.height / 16.32,
               child: TextField(
+                controller: controller.village,
+                onChanged: (value) {
+                  controller.validateVillage(value);
+                },
                 style: TextStyle(
                   textBaseline: TextBaseline.ideographic,
                   fontSize: Get.height / 50.4,
@@ -77,11 +81,35 @@ class FillUpFormInputWidget extends StatelessWidget {
                 ),
               ),
             ),
-          ],
-        ),
 
-        SizedBox(
-          height: Get.height / 37.8,
+            Obx(
+              () => controller.villageError.value == ''
+                  ? SizedBox(
+                      height: 0,
+                    )
+                  : Padding(
+                      padding: EdgeInsets.only(top: Get.height / 252),
+                      child: Text(
+                        controller.villageError.value,
+                        style: TextStyle(
+                          color: error,
+                          fontFamily: 'krub',
+                          fontSize: Get.height / 63,
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
+                    ),
+            ),
+            Obx(
+              () => controller.villageError.value == ''
+                  ? SizedBox(
+                      height: Get.height / 37.8,
+                    )
+                  : SizedBox(
+                      height: Get.height / 75.6,
+                    ),
+            ),
+          ],
         ),
 
         //  Taluka Input Field
@@ -116,6 +144,10 @@ class FillUpFormInputWidget extends StatelessWidget {
               width: double.infinity,
               // height: Get.height / 16.32,
               child: TextField(
+                controller: controller.taluka,
+                onChanged: (value) {
+                  controller.validateTaluka(value);
+                },
                 style: TextStyle(
                   textBaseline: TextBaseline.ideographic,
                   fontSize: Get.height / 50.4,
@@ -148,11 +180,35 @@ class FillUpFormInputWidget extends StatelessWidget {
                 ),
               ),
             ),
-          ],
-        ),
 
-        SizedBox(
-          height: Get.height / 37.8,
+            Obx(
+              () => controller.talukaError.value == ''
+                  ? SizedBox(
+                      height: 0,
+                    )
+                  : Padding(
+                      padding: EdgeInsets.only(top: Get.height / 252),
+                      child: Text(
+                        controller.talukaError.value,
+                        style: TextStyle(
+                          color: error,
+                          fontFamily: 'krub',
+                          fontSize: Get.height / 63,
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
+                    ),
+            ),
+            Obx(
+              () => controller.talukaError.value == ''
+                  ? SizedBox(
+                      height: Get.height / 37.8,
+                    )
+                  : SizedBox(
+                      height: Get.height / 75.6,
+                    ),
+            ),
+          ],
         ),
 
         //  District Input Field
@@ -187,6 +243,10 @@ class FillUpFormInputWidget extends StatelessWidget {
               width: double.infinity,
               // height: Get.height / 16.32,
               child: TextField(
+                controller: controller.district,
+                onChanged: (value) {
+                  controller.validateDistrict(value);
+                },
                 style: TextStyle(
                   textBaseline: TextBaseline.ideographic,
                   fontSize: Get.height / 50.4,
@@ -219,11 +279,35 @@ class FillUpFormInputWidget extends StatelessWidget {
                 ),
               ),
             ),
-          ],
-        ),
 
-        SizedBox(
-          height: Get.height / 37.8,
+            Obx(
+              () => controller.districtError.value == ''
+                  ? SizedBox(
+                      height: 0,
+                    )
+                  : Padding(
+                      padding: EdgeInsets.only(top: Get.height / 252),
+                      child: Text(
+                        controller.districtError.value,
+                        style: TextStyle(
+                          color: error,
+                          fontFamily: 'krub',
+                          fontSize: Get.height / 63,
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
+                    ),
+            ),
+            Obx(
+              () => controller.districtError.value == ''
+                  ? SizedBox(
+                      height: Get.height / 37.8,
+                    )
+                  : SizedBox(
+                      height: Get.height / 75.6,
+                    ),
+            ),
+          ],
         ),
 
         //  Description One Input Field
@@ -258,6 +342,10 @@ class FillUpFormInputWidget extends StatelessWidget {
               width: double.infinity,
               // height: Get.height / 16.32,
               child: TextField(
+                controller: controller.decOne,
+                onChanged: (value) {
+                  controller.validateDecOne(value);
+                },
                 style: TextStyle(
                   textBaseline: TextBaseline.ideographic,
                   fontSize: Get.height / 50.4,
@@ -290,11 +378,35 @@ class FillUpFormInputWidget extends StatelessWidget {
                 ),
               ),
             ),
-          ],
-        ),
 
-        SizedBox(
-          height: Get.height / 37.8,
+            Obx(
+              () => controller.decOneError.value == ''
+                  ? SizedBox(
+                      height: 0,
+                    )
+                  : Padding(
+                      padding: EdgeInsets.only(top: Get.height / 252),
+                      child: Text(
+                        controller.decOneError.value,
+                        style: TextStyle(
+                          color: error,
+                          fontFamily: 'krub',
+                          fontSize: Get.height / 63,
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
+                    ),
+            ),
+            Obx(
+              () => controller.decOneError.value == ''
+                  ? SizedBox(
+                      height: Get.height / 37.8,
+                    )
+                  : SizedBox(
+                      height: Get.height / 75.6,
+                    ),
+            ),
+          ],
         ),
 
         //  Description Two Input Field
@@ -329,6 +441,10 @@ class FillUpFormInputWidget extends StatelessWidget {
               width: double.infinity,
               // height: Get.height / 16.32,
               child: TextField(
+                controller: controller.decTwo,
+                onChanged: (value) {
+                  controller.validateDecTwo(value);
+                },
                 style: TextStyle(
                   textBaseline: TextBaseline.ideographic,
                   fontSize: Get.height / 50.4,
@@ -361,11 +477,35 @@ class FillUpFormInputWidget extends StatelessWidget {
                 ),
               ),
             ),
-          ],
-        ),
 
-        SizedBox(
-          height: Get.height / 37.8,
+            Obx(
+              () => controller.decTwoError.value == ''
+                  ? SizedBox(
+                      height: 0,
+                    )
+                  : Padding(
+                      padding: EdgeInsets.only(top: Get.height / 252),
+                      child: Text(
+                        controller.decTwoError.value,
+                        style: TextStyle(
+                          color: error,
+                          fontFamily: 'krub',
+                          fontSize: Get.height / 63,
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
+                    ),
+            ),
+            Obx(
+              () => controller.decTwoError.value == ''
+                  ? SizedBox(
+                      height: Get.height / 37.8,
+                    )
+                  : SizedBox(
+                      height: Get.height / 75.6,
+                    ),
+            ),
+          ],
         ),
 
         //  Description Three Input Field
@@ -400,6 +540,10 @@ class FillUpFormInputWidget extends StatelessWidget {
               width: double.infinity,
               // height: Get.height / 16.32,
               child: TextField(
+                controller: controller.decThree,
+                onChanged: (value) {
+                  controller.validateDecThree(value);
+                },
                 style: TextStyle(
                   textBaseline: TextBaseline.ideographic,
                   fontSize: Get.height / 50.4,
@@ -432,11 +576,35 @@ class FillUpFormInputWidget extends StatelessWidget {
                 ),
               ),
             ),
-          ],
-        ),
 
-        SizedBox(
-          height: Get.height / 37.8,
+            Obx(
+              () => controller.decThreeError.value == ''
+                  ? SizedBox(
+                      height: 0,
+                    )
+                  : Padding(
+                      padding: EdgeInsets.only(top: Get.height / 252),
+                      child: Text(
+                        controller.decThreeError.value,
+                        style: TextStyle(
+                          color: error,
+                          fontFamily: 'krub',
+                          fontSize: Get.height / 63,
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
+                    ),
+            ),
+            Obx(
+              () => controller.decThreeError.value == ''
+                  ? SizedBox(
+                      height: Get.height / 37.8,
+                    )
+                  : SizedBox(
+                      height: Get.height / 75.6,
+                    ),
+            ),
+          ],
         ),
 
         //  Description Four Input Field
@@ -471,6 +639,10 @@ class FillUpFormInputWidget extends StatelessWidget {
               width: double.infinity,
               // height: Get.height / 16.32,
               child: TextField(
+                controller: controller.decFour,
+                onChanged: (value) {
+                  controller.validateDecFour(value);
+                },
                 style: TextStyle(
                   textBaseline: TextBaseline.ideographic,
                   fontSize: Get.height / 50.4,
@@ -503,11 +675,35 @@ class FillUpFormInputWidget extends StatelessWidget {
                 ),
               ),
             ),
-          ],
-        ),
 
-        SizedBox(
-          height: Get.height / 37.8,
+            Obx(
+              () => controller.decFourError.value == ''
+                  ? SizedBox(
+                      height: 0,
+                    )
+                  : Padding(
+                      padding: EdgeInsets.only(top: Get.height / 252),
+                      child: Text(
+                        controller.decFourError.value,
+                        style: TextStyle(
+                          color: error,
+                          fontFamily: 'krub',
+                          fontSize: Get.height / 63,
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
+                    ),
+            ),
+            Obx(
+              () => controller.decFourError.value == ''
+                  ? SizedBox(
+                      height: Get.height / 37.8,
+                    )
+                  : SizedBox(
+                      height: Get.height / 75.6,
+                    ),
+            ),
+          ],
         ),
 
         // CheckBox Design
@@ -701,6 +897,7 @@ class FillUpFormInputWidget extends StatelessWidget {
                           width: double.infinity,
                           // height: Get.height / 16.32,
                           child: TextField(
+                            controller: controller.chequeNo,
                             style: TextStyle(
                               textBaseline: TextBaseline.ideographic,
                               fontSize: Get.height / 50.4,
@@ -772,6 +969,7 @@ class FillUpFormInputWidget extends StatelessWidget {
                           width: double.infinity,
                           // height: Get.height / 16.32,
                           child: TextField(
+                            controller: controller.bankName,
                             style: TextStyle(
                               textBaseline: TextBaseline.ideographic,
                               fontSize: Get.height / 50.4,

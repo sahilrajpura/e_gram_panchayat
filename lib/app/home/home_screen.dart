@@ -1,4 +1,5 @@
 import 'package:egrampanchayat/app/home/fill_up_form_input.dart';
+import 'package:egrampanchayat/app/home/home_controller.dart';
 import 'package:egrampanchayat/utility/routes.dart';
 import 'package:egrampanchayat/utility/theme.dart';
 import 'package:flutter/material.dart';
@@ -10,96 +11,101 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Controller Import
-    // final controller = Get.put(HomeController());
+    final controller = Get.put(HomeController());
 
-    return Scaffold(
-      resizeToAvoidBottomInset: false,
-      backgroundColor: primary,
-      body: Column(
-        children: [
-          // Title
+    return GestureDetector(
+      onTap: () => FocusScope.of(context).unfocus(),
+      child: Scaffold(
+        resizeToAvoidBottomInset: false,
+        backgroundColor: primary,
+        body: Column(
+          children: [
+            // Title
 
-          Padding(
-            padding: EdgeInsets.only(
-              top: Get.height / 18.57,
-              bottom: Get.height / 31.5,
-            ),
-            child: Text(
-              'Fill-up Form',
-              style: TextStyle(
-                color: light,
-                fontFamily: 'krub',
-                fontWeight: FontWeight.w700,
-                fontSize: Get.height / 34.32,
-              ),
-            ),
-          ),
-
-          // Input Details Box
-
-          Expanded(
-            child: Container(
+            Padding(
               padding: EdgeInsets.only(
-                left: Get.width / 18,
-                right: Get.width / 18,
-                top: Get.height / 37.8,
+                top: Get.height / 18.57,
+                bottom: Get.height / 31.5,
               ),
-              width: Get.width,
-              decoration: BoxDecoration(
+              child: Text(
+                'Fill-up Form',
+                style: TextStyle(
                   color: light,
-                  borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(Get.height / 18.57),
-                    topRight: Radius.circular(Get.height / 18.57),
-                  )),
-              child: SingleChildScrollView(
-                child: Column(
-                  children: [
-                    // Form Input Details
-
-                    FillUpFormInputWidget(),
-
-                    // Save & Update Button
-
-                    Container(
-                      width: double.infinity,
-                      height: Get.height / 14.52,
-                      child: ElevatedButton(
-                        onPressed: () {},
-                        child: Text(
-                          'Save',
-                          style: TextStyle(
-                            color: light,
-                            fontSize: Get.height / 47.25,
-                            fontFamily: "krub",
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        style: ElevatedButton.styleFrom(
-                            backgroundColor: primary,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(
-                                Get.height / 37.8,
-                              ),
-                            ),
-                            elevation: 0.0),
-                      ),
-                    ),
-
-                    // Last space added
-
-                    SizedBox(
-                      height: Get.height / 37.8,
-                    ),
-                  ],
+                  fontFamily: 'krub',
+                  fontWeight: FontWeight.w700,
+                  fontSize: Get.height / 34.32,
                 ),
               ),
             ),
-          ),
 
-          // Footer Tabs
+            // Input Details Box
 
-          footerTabWidget(),
-        ],
+            Expanded(
+              child: Container(
+                padding: EdgeInsets.only(
+                  left: Get.width / 18,
+                  right: Get.width / 18,
+                  top: Get.height / 37.8,
+                ),
+                width: Get.width,
+                decoration: BoxDecoration(
+                    color: light,
+                    borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(Get.height / 18.57),
+                      topRight: Radius.circular(Get.height / 18.57),
+                    )),
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      // Form Input Details
+
+                      FillUpFormInputWidget(),
+
+                      // Save & Update Button
+
+                      Container(
+                        width: double.infinity,
+                        height: Get.height / 14.52,
+                        child: ElevatedButton(
+                          onPressed: () {
+                            controller.saveUserData();
+                          },
+                          child: Text(
+                            'Save',
+                            style: TextStyle(
+                              color: light,
+                              fontSize: Get.height / 47.25,
+                              fontFamily: "krub",
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          style: ElevatedButton.styleFrom(
+                              backgroundColor: primary,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(
+                                  Get.height / 37.8,
+                                ),
+                              ),
+                              elevation: 0.0),
+                        ),
+                      ),
+
+                      // Last space added
+
+                      SizedBox(
+                        height: Get.height / 37.8,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+
+            // Footer Tabs
+
+            footerTabWidget(),
+          ],
+        ),
       ),
     );
   }

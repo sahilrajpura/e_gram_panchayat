@@ -7,6 +7,14 @@ class HistoryController extends GetxController {
   var selectedDate = DateTime.now().obs;
   RxString formattedDate = ''.obs;
 
+  // Download Invoice & Receipt Variable
+  RxBool isDownloadingInvoice = false.obs;
+  RxBool isDownloadingReceipt = false.obs;
+
+  // History List Variable
+  RxList<dynamic> historyList = [].obs;
+  RxBool isLoading = false.obs;
+
   // Select Date Function
   void selectDate(BuildContext context) async {
     try {
@@ -32,5 +40,27 @@ class HistoryController extends GetxController {
     } catch (e) {
       print(e);
     }
+  }
+
+  // Download Invoice Function
+
+  void downloadInvoice() async {
+    isDownloadingInvoice.value = true;
+
+    // Simulate a download process
+    await Future.delayed(const Duration(seconds: 2));
+
+    isDownloadingInvoice.value = false;
+  }
+
+  // Download Receipt Function
+
+  void downloadReceipt() async {
+    isDownloadingReceipt.value = true;
+
+    // Simulate a download process
+    await Future.delayed(const Duration(seconds: 2));
+
+    isDownloadingReceipt.value = false;
   }
 }
