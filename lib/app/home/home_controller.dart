@@ -17,6 +17,7 @@ class HomeController extends GetxController {
   // Date Picker Variable
   var selectedDate = DateTime.now().obs;
   RxString formattedDate = ''.obs;
+  RxString dateToSendToApi = ''.obs;
 
   // Select Date Function
 
@@ -40,6 +41,7 @@ class HomeController extends GetxController {
         selectedDate.value = picked;
         formattedDate.value = DateFormat('dd-MM-yyyy').format(picked);
         formattedDate.value = DateFormat('dd-MM-yyyy').format(picked);
+        dateToSendToApi.value = DateFormat('yyyy-MM-dd').format(picked);
       }
     } catch (e) {
       print(e);
@@ -203,23 +205,26 @@ class HomeController extends GetxController {
       // Show loader
       appProgressBarIndicator();
 
+      // Determine the payment method
+      String paymentMethod = cashCheckbox.value ? 'cash' : 'cheque';
+
       // Params Pass For API
       var params = {
-        'village': village.text,
-        'taluka': taluka.text,
+        'panchayat_name': village.text,
+        'taluko': taluka.text,
         'district': district.text,
-        'decOne': decOne.text,
-        'decTwo': decTwo.text,
-        'decThree': decThree.text,
-        'decFour': decFour.text,
-        'chequeNo': chequeNo.text,
-        'bankName': bankName.text,
-        'chequeDate': formattedDate.value,
+        'description_price_1': decOne.text,
+        'description_price_2': decTwo.text,
+        'description_price_3': decThree.text,
+        'description_price_4': decFour.text,
+        'payment_method': paymentMethod,
+        'cheque_no': chequeNo.text,
+        'bank_name': bankName.text,
+        'cheque_date': dateToSendToApi.value,
       };
 
-      print(params);
-
       // API Calling
+
       final response = await ApiServices.postPublicSingle(
           Environment.savaDataInvoice, params);
 
@@ -256,6 +261,8 @@ class HomeController extends GetxController {
     } catch (e) {
       // Off Loader
       Get.back();
+
+      toasterMessage(e.toString(), error);
     }
   }
 }

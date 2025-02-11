@@ -1,3 +1,4 @@
+import 'package:egrampanchayat/app/history/history_controller.dart';
 import 'package:egrampanchayat/app/history/history_invoice_list.dart';
 import 'package:egrampanchayat/app/history/history_search_bottomSheet.dart';
 import 'package:egrampanchayat/utility/routes.dart';
@@ -11,6 +12,9 @@ class HistoryScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Controller Import
+    final controller = Get.put(HistoryController());
+
     return Scaffold(
       backgroundColor: primary,
       body: Column(
@@ -26,7 +30,7 @@ class HistoryScreen extends StatelessWidget {
               padding: EdgeInsets.only(
                 left: Get.width / 18,
                 right: Get.width / 18,
-                top: Get.height / 37.8,
+                top: Get.height / 75.6,
               ),
               width: Get.width,
               decoration: BoxDecoration(
@@ -40,14 +44,15 @@ class HistoryScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              child: SingleChildScrollView(
-                child: Column(
-                  children: [
-                    // Invoice List Design
-
-                    HistoryInvoiceList(),
-                  ],
-                ),
+              child: Obx(
+                () => controller.isLoading.value
+                    ? invoiceListShimmerWidget()
+                    : controller.historyList.isEmpty &&
+                            !controller.isLoading.value
+                        ? Expanded(
+                            child: noDataFoundWidget(),
+                          )
+                        : HistoryInvoiceList(),
               ),
             ),
           ),
@@ -262,32 +267,34 @@ Widget noDataFoundWidget() {
 // Invoice List Shimmer Widget Design
 
 Widget invoiceListShimmerWidget() {
-  return Column(
-    children: List.generate(
-      7,
-      (index) {
-        return Column(
-          children: [
-            Shimmer.fromColors(
-              baseColor: Colors.grey[300]!,
-              highlightColor: Colors.grey[100]!,
-              child: Container(
-                width: double.infinity,
-                height: Get.height / 5.04,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(
-                    Get.height / 47.25,
+  return SingleChildScrollView(
+    child: Column(
+      children: List.generate(
+        7,
+        (index) {
+          return Column(
+            children: [
+              Shimmer.fromColors(
+                baseColor: Colors.grey[300]!,
+                highlightColor: Colors.grey[100]!,
+                child: Container(
+                  width: double.infinity,
+                  height: Get.height / 5.04,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(
+                      Get.height / 47.25,
+                    ),
+                    color: Colors.grey[300],
                   ),
-                  color: Colors.grey[300],
                 ),
               ),
-            ),
-            SizedBox(
-              height: Get.height / 50.4,
-            ),
-          ],
-        );
-      },
+              SizedBox(
+                height: Get.height / 50.4,
+              ),
+            ],
+          );
+        },
+      ),
     ),
   );
 }

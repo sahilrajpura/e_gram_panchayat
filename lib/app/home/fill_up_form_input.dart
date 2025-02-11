@@ -1,6 +1,7 @@
 import 'package:egrampanchayat/app/home/home_controller.dart';
 import 'package:egrampanchayat/utility/theme.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
 class FillUpFormInputWidget extends StatelessWidget {
@@ -342,6 +343,12 @@ class FillUpFormInputWidget extends StatelessWidget {
               width: double.infinity,
               // height: Get.height / 16.32,
               child: TextField(
+                keyboardType: TextInputType.phone, // Set keyboard to phone type
+                inputFormatters: [
+                  FilteringTextInputFormatter.allow(
+                      RegExp(r'^\+?[0-9]*-?[0-9]*$')),
+                  // Allow '+' at the start, numbers, and an optional '-'
+                ],
                 controller: controller.decOne,
                 onChanged: (value) {
                   controller.validateDecOne(value);
@@ -441,6 +448,12 @@ class FillUpFormInputWidget extends StatelessWidget {
               width: double.infinity,
               // height: Get.height / 16.32,
               child: TextField(
+                keyboardType: TextInputType.phone, // Set keyboard to phone type
+                inputFormatters: [
+                  FilteringTextInputFormatter.allow(
+                      RegExp(r'^\+?[0-9]*-?[0-9]*$')),
+                  // Allow '+' at the start, numbers, and an optional '-'
+                ],
                 controller: controller.decTwo,
                 onChanged: (value) {
                   controller.validateDecTwo(value);
@@ -540,6 +553,12 @@ class FillUpFormInputWidget extends StatelessWidget {
               width: double.infinity,
               // height: Get.height / 16.32,
               child: TextField(
+                keyboardType: TextInputType.phone, // Set keyboard to phone type
+                inputFormatters: [
+                  FilteringTextInputFormatter.allow(
+                      RegExp(r'^\+?[0-9]*-?[0-9]*$')),
+                  // Allow '+' at the start, numbers, and an optional '-'
+                ],
                 controller: controller.decThree,
                 onChanged: (value) {
                   controller.validateDecThree(value);
@@ -639,6 +658,12 @@ class FillUpFormInputWidget extends StatelessWidget {
               width: double.infinity,
               // height: Get.height / 16.32,
               child: TextField(
+                keyboardType: TextInputType.phone, // Set keyboard to phone type
+                inputFormatters: [
+                  FilteringTextInputFormatter.allow(
+                      RegExp(r'^\+?[0-9]*-?[0-9]*$')),
+                  // Allow '+' at the start, numbers, and an optional '-'
+                ],
                 controller: controller.decFour,
                 onChanged: (value) {
                   controller.validateDecFour(value);
@@ -897,6 +922,13 @@ class FillUpFormInputWidget extends StatelessWidget {
                           width: double.infinity,
                           // height: Get.height / 16.32,
                           child: TextField(
+                            keyboardType: TextInputType
+                                .phone, // Set keyboard to phone type
+                            inputFormatters: [
+                              FilteringTextInputFormatter.allow(
+                                  RegExp(r'^\+?[0-9]*-?[0-9]*$')),
+                              // Allow '+' at the start, numbers, and an optional '-'
+                            ],
                             controller: controller.chequeNo,
                             style: TextStyle(
                               textBaseline: TextBaseline.ideographic,

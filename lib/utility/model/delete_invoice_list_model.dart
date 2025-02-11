@@ -2,7 +2,7 @@ import 'package:egrampanchayat/utility/theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-void deleteInvoiceListDialog() {
+void deleteInvoiceListDialog({required Function onOkTap}) {
   Get.dialog(
     SimpleDialog(
       backgroundColor: light,
@@ -104,8 +104,9 @@ void deleteInvoiceListDialog() {
                   right: Get.width / 18,
                 ),
                 child: GestureDetector(
-                  onTap: () {
+                  onTap: () async {
                     Get.back();
+                    await onOkTap();
                   },
                   child: Container(
                     padding: EdgeInsets.symmetric(vertical: Get.width / 24),
