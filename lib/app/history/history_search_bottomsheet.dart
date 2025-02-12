@@ -1,6 +1,7 @@
 import 'package:egrampanchayat/app/history/history_controller.dart';
 import 'package:egrampanchayat/utility/theme.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
 class HistorySearchBottomSheet extends StatelessWidget {
@@ -108,6 +109,14 @@ class HistorySearchBottomSheet extends StatelessWidget {
                     width: double.infinity,
                     // height: Get.height / 16.32,
                     child: TextField(
+                      keyboardType:
+                          TextInputType.phone, // Set keyboard to phone type
+                      inputFormatters: [
+                        FilteringTextInputFormatter.allow(
+                            RegExp(r'^\+?[0-9]*-?[0-9]*$')),
+                        // Allow '+' at the start, numbers, and an optional '-'
+                      ],
+                      controller: controller.invoiceNo,
                       style: TextStyle(
                         textBaseline: TextBaseline.ideographic,
                         fontSize: Get.height / 50.4,
@@ -249,7 +258,9 @@ class HistorySearchBottomSheet extends StatelessWidget {
 
                   Expanded(
                     child: GestureDetector(
-                      onTap: () {},
+                      onTap: () {
+                        controller.resetSearchValue();
+                      },
                       child: Container(
                         height: Get.height / 15.19,
                         decoration: BoxDecoration(
@@ -281,7 +292,10 @@ class HistorySearchBottomSheet extends StatelessWidget {
 
                   Expanded(
                     child: GestureDetector(
-                      onTap: () {},
+                      onTap: () {
+                        Get.back();
+                        controller.getOrderListDataLatest();
+                      },
                       child: Container(
                         height: Get.height / 15.19,
                         decoration: BoxDecoration(

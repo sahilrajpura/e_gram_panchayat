@@ -63,30 +63,34 @@ class HomeScreen extends StatelessWidget {
 
                       // Save & Update Button
 
-                      Container(
-                        width: double.infinity,
-                        height: Get.height / 14.52,
-                        child: ElevatedButton(
-                          onPressed: () {
-                            controller.saveUserData();
-                          },
-                          child: Text(
-                            'Save',
-                            style: TextStyle(
-                              color: light,
-                              fontSize: Get.height / 47.25,
-                              fontFamily: "krub",
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                          style: ElevatedButton.styleFrom(
-                              backgroundColor: primary,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(
-                                  Get.height / 37.8,
-                                ),
+                      Obx(
+                        () => Container(
+                          width: double.infinity,
+                          height: Get.height / 14.52,
+                          child: ElevatedButton(
+                            onPressed: () {
+                              controller.saveUserData();
+                            },
+                            child: Text(
+                              controller.historyId.value != null
+                                  ? 'Update'
+                                  : 'Save', // Dynamically change text
+                              style: TextStyle(
+                                color: light,
+                                fontSize: Get.height / 47.25,
+                                fontFamily: "krub",
+                                fontWeight: FontWeight.w600,
                               ),
-                              elevation: 0.0),
+                            ),
+                            style: ElevatedButton.styleFrom(
+                                backgroundColor: primary,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(
+                                    Get.height / 37.8,
+                                  ),
+                                ),
+                                elevation: 0.0),
+                          ),
                         ),
                       ),
 

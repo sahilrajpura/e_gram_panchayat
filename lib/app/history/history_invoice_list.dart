@@ -1,5 +1,7 @@
 import 'package:egrampanchayat/app/history/history_controller.dart';
+import 'package:egrampanchayat/app/home/home_controller.dart';
 import 'package:egrampanchayat/utility/model/delete_invoice_list_model.dart';
+import 'package:egrampanchayat/utility/routes.dart';
 import 'package:egrampanchayat/utility/theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -63,7 +65,21 @@ class HistoryInvoiceList extends StatelessWidget {
                             // Edit Icon
 
                             GestureDetector(
-                              onTap: () {},
+                              onTap: () {
+                                // Get.toNamed(AppRouter.home, arguments: {
+                                //   'historyId': controller.historyList[index]
+                                //           ['id']
+                                //       .toString(),
+                                // });
+
+                                Get.delete<
+                                    HomeController>(); // Clear the cached controller
+                                Get.toNamed(AppRouter.home, arguments: {
+                                  'historyId': controller.historyList[index]
+                                          ['id']
+                                      .toString(),
+                                });
+                              },
                               child: Image.asset(
                                   width: Get.height / 37.8,
                                   'assets/images/edit_icon.png'),
@@ -161,7 +177,7 @@ class HistoryInvoiceList extends StatelessWidget {
                                       ['id']
                                   .toString();
 
-                              controller.downloadInvoice();
+                              controller.downloadInvoice(saveId);
                             },
                             child: Container(
                               height: Get.height / 16.32,
@@ -170,29 +186,25 @@ class HistoryInvoiceList extends StatelessWidget {
                                 borderRadius:
                                     BorderRadius.circular(Get.height / 47.25),
                               ),
-                              child: Obx(
-                                () => Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Image.asset(
-                                        width: Get.height / 37.8,
-                                        'assets/images/download_icon.png'),
-                                    SizedBox(
-                                      width: Get.height / 75.6,
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Image.asset(
+                                      width: Get.height / 37.8,
+                                      'assets/images/download_icon.png'),
+                                  SizedBox(
+                                    width: Get.height / 75.6,
+                                  ),
+                                  Text(
+                                    'Invoice',
+                                    style: TextStyle(
+                                      color: dark.withOpacity(0.5),
+                                      fontSize: Get.height / 47.25,
+                                      fontFamily: 'krub',
+                                      fontWeight: FontWeight.w500,
                                     ),
-                                    Text(
-                                      controller.isDownloadingInvoice.value
-                                          ? 'Downloading'
-                                          : 'Invoice',
-                                      style: TextStyle(
-                                        color: dark.withOpacity(0.5),
-                                        fontSize: Get.height / 47.25,
-                                        fontFamily: 'krub',
-                                        fontWeight: FontWeight.w500,
-                                      ),
-                                    ),
-                                  ],
-                                ),
+                                  ),
+                                ],
                               ),
                             ),
                           ),
@@ -207,7 +219,11 @@ class HistoryInvoiceList extends StatelessWidget {
                         Expanded(
                           child: GestureDetector(
                             onTap: () {
-                              controller.downloadReceipt();
+                              String saveId = controller.historyList[index]
+                                      ['id']
+                                  .toString();
+
+                              controller.downloadReceipt(saveId);
                             },
                             child: Container(
                               height: Get.height / 16.32,
@@ -216,29 +232,25 @@ class HistoryInvoiceList extends StatelessWidget {
                                 borderRadius:
                                     BorderRadius.circular(Get.height / 47.25),
                               ),
-                              child: Obx(
-                                () => Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Image.asset(
-                                        width: Get.height / 37.8,
-                                        'assets/images/download_icon.png'),
-                                    SizedBox(
-                                      width: Get.height / 75.6,
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Image.asset(
+                                      width: Get.height / 37.8,
+                                      'assets/images/download_icon.png'),
+                                  SizedBox(
+                                    width: Get.height / 75.6,
+                                  ),
+                                  Text(
+                                    'Receipt',
+                                    style: TextStyle(
+                                      color: dark.withOpacity(0.5),
+                                      fontSize: Get.height / 47.25,
+                                      fontFamily: 'krub',
+                                      fontWeight: FontWeight.w500,
                                     ),
-                                    Text(
-                                      controller.isDownloadingReceipt.value
-                                          ? 'Downloading'
-                                          : 'Receipt',
-                                      style: TextStyle(
-                                        color: dark.withOpacity(0.5),
-                                        fontSize: Get.height / 47.25,
-                                        fontFamily: 'krub',
-                                        fontWeight: FontWeight.w500,
-                                      ),
-                                    ),
-                                  ],
-                                ),
+                                  ),
+                                ],
                               ),
                             ),
                           ),

@@ -15,52 +15,55 @@ class HistoryScreen extends StatelessWidget {
     // Controller Import
     final controller = Get.put(HistoryController());
 
-    return Scaffold(
-      backgroundColor: primary,
-      body: Column(
-        children: [
-          // Header Design
+    return GestureDetector(
+      onTap: () {
+        FocusScope.of(context).unfocus();
+      },
+      child: Scaffold(
+        backgroundColor: primary,
+        body: Column(
+          children: [
+            // Header Design
 
-          historyHeaderWidget(),
+            historyHeaderWidget(),
 
-          // History List Box Design
+            // History List Box Design
 
-          Expanded(
-            child: Container(
-              padding: EdgeInsets.only(
-                left: Get.width / 18,
-                right: Get.width / 18,
-                top: Get.height / 75.6,
-              ),
-              width: Get.width,
-              decoration: BoxDecoration(
-                color: light,
-                borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(
-                    Get.height / 18.57,
-                  ),
-                  topRight: Radius.circular(
-                    Get.height / 18.57,
+            Expanded(
+              child: Container(
+                padding: EdgeInsets.only(
+                  left: Get.width / 18,
+                  right: Get.width / 18,
+                  top: Get.height / 75.6,
+                ),
+                width: Get.width,
+                decoration: BoxDecoration(
+                  color: light,
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(
+                      Get.height / 18.57,
+                    ),
+                    topRight: Radius.circular(
+                      Get.height / 18.57,
+                    ),
                   ),
                 ),
-              ),
-              child: Obx(
-                () => controller.isLoading.value
-                    ? invoiceListShimmerWidget()
-                    : controller.historyList.isEmpty &&
-                            !controller.isLoading.value
-                        ? Expanded(
-                            child: noDataFoundWidget(),
-                          )
-                        : HistoryInvoiceList(),
+                child: Obx(
+                  () => controller.isLoading.value
+                      ? invoiceListShimmerWidget()
+                      : controller.historyList.isEmpty &&
+                              !controller.isLoading.value
+                          ? noDataFoundWidget()
+                          : HistoryInvoiceList(),
+                ),
               ),
             ),
-          ),
 
-          // Footer Tabs
+            // Footer Tabs
 
-          footerTabWidget(),
-        ],
+            footerTabWidget(),
+          ],
+        ),
       ),
     );
   }

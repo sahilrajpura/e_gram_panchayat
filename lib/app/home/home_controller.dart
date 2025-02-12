@@ -48,11 +48,30 @@ class HomeController extends GetxController {
     }
   }
 
+  // Product Details Save Data map
+  RxMap<String, dynamic> historyEditData = <String, dynamic>{}.obs;
+
   // Life cycle Method
 
   @override
   void onInit() {
     super.onInit();
+  }
+
+  // History List Id variable
+  var historyId = RxnString();
+
+  @override
+  void onReady() {
+    super.onReady();
+    var arguments = Get.arguments;
+
+    if (arguments != null && arguments['historyId'] != null) {
+      historyId.value = arguments['historyId'].toString();
+      getEditHistoryData(); // Fetch data for editing
+    } else {
+      historyId.value = null; // Ensure null for new data entries
+    }
   }
 
   // Input Controllers
@@ -196,7 +215,7 @@ class HomeController extends GetxController {
     }
   }
 
-  // API Function for saveData
+  // API Function for saveData (Save & Update Data)
 
   Future<void> saveData() async {
     if (Get.isSnackbarOpen) return;
@@ -220,8 +239,15 @@ class HomeController extends GetxController {
         'payment_method': paymentMethod,
         'cheque_no': chequeNo.text,
         'bank_name': bankName.text,
-        'cheque_date': dateToSendToApi.value,
+        'cheque_date': formattedDate.value,
       };
+
+      // Add 'id' only when updating existing data
+      if (historyId.value != null && historyId.value!.isNotEmpty) {
+        params['id'] = historyId.value!;
+      }
+
+      print(params);
 
       // API Calling
 
@@ -232,16 +258,7 @@ class HomeController extends GetxController {
 
       if (response.statusCode == 200 && responseData['status'] == 'success') {
         // Clear Inputs Value
-        village.clear();
-        taluka.clear();
-        district.clear();
-        decOne.clear();
-        decTwo.clear();
-        decThree.clear();
-        decFour.clear();
-        chequeNo.clear();
-        bankName.clear();
-        formattedDate.value = '';
+        _clearInputs();
 
         // Off Loader
         Get.back();
@@ -262,7 +279,80 @@ class HomeController extends GetxController {
       // Off Loader
       Get.back();
 
-      toasterMessage(e.toString(), error);
+      print(e);
+    }
+  }
+
+  // Function to clear input fields
+
+  void _clearInputs() {
+    village.clear();
+    taluka.clear();
+    district.clear();
+    decOne.clear();
+    decTwo.clear();
+    decThree.clear();
+    decFour.clear();
+    chequeNo.clear();
+    bankName.clear();
+    formattedDate.value = '';
+  }
+
+  // Edit History Data Details API Function
+
+  Future<void> getEditHistoryData() async {
+    appProgressBarIndicator();
+    try {
+      // Fetch the Products Details data
+      final response = await ApiServices.postPublicSingle(
+          '${Environment.editInvoiceData}/$historyId', {});
+
+      // Response Save For API
+      var responseData = jsonDecode(response.body) as Map<String, dynamic>;
+
+      if (response.statusCode == 200 && responseData['status'] == 'success') {
+        // API Data Save Variable
+        historyEditData.value = responseData['data'] ?? {};
+
+        print(historyEditData);
+
+        // Input Value patch
+
+        village.text = historyEditData['panchayat_name'].toString();
+        taluka.text = historyEditData['taluko'].toString();
+        district.text = historyEditData['district'].toString();
+        decOne.text = historyEditData['description_price_1'].toString();
+        decTwo.text = historyEditData['description_price_2'].toString();
+        decThree.text = historyEditData['description_price_3'].toString();
+        decFour.text = historyEditData['description_price_4'].toString();
+        chequeNo.text = historyEditData['cheque_no']?.toString() ?? '';
+        bankName.text = historyEditData['bank_name']?.toString() ?? '';
+        formattedDate.value = historyEditData['cheque_date']?.toString() ?? '';
+
+        // ✅ Set Checkbox based on API Response
+        String paymentMethods =
+            historyEditData['payment_method']?.toString() ?? '';
+        if (paymentMethods == 'cash') {
+          cashCheckbox.value = true;
+          chequeCheckbox.value = false;
+        } else if (paymentMethods == 'cheque') {
+          cashCheckbox.value = false;
+          chequeCheckbox.value = true;
+        } else {
+          // Default state if payment_method is not defined
+          cashCheckbox.value = false;
+          chequeCheckbox.value = false;
+        }
+
+        Get.back();
+      } else {
+        Get.back();
+        // Toaster Message
+        toasterMessage(responseData['message'], error);
+      }
+    } catch (e) {
+      Get.back();
+      print(e);
     }
   }
 }

@@ -1,4 +1,6 @@
 import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
 import 'package:egrampanchayat/utility/common_rest_api.dart';
 import 'package:egrampanchayat/utility/environment.dart';
 import 'package:egrampanchayat/utility/theme.dart';
@@ -6,11 +8,17 @@ import 'package:egrampanchayat/utility/toaster_message.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:http/http.dart' as http;
+import 'package:permission_handler/permission_handler.dart';
 
 class HistoryController extends GetxController {
   // Date Picker Variable
   var selectedDate = DateTime.now().obs;
   RxString formattedDate = ''.obs;
+  RxString dateToSendToApi = ''.obs;
+
+  // Input Controllers
+  TextEditingController invoiceNo = TextEditingController();
 
   // Download Invoice & Receipt Variable
   RxBool isDownloadingInvoice = false.obs;
@@ -20,6 +28,10 @@ class HistoryController extends GetxController {
   RxList<dynamic> historyList = [].obs;
   RxBool isLoading = false.obs;
   RxBool isLoadingPagination = false.obs;
+
+  // Save Input Data Variable
+  var invoiceNoSaveData = '';
+  var invoiceDateSaveData = '';
 
   // Pagination Variable
   int currentPage = 1;
@@ -62,6 +74,7 @@ class HistoryController extends GetxController {
         selectedDate.value = picked;
         formattedDate.value = DateFormat('dd-MM-yyyy').format(picked);
         formattedDate.value = DateFormat('MM-dd-yyyy').format(picked);
+        dateToSendToApi.value = DateFormat('yyyy-MM-dd').format(picked);
       }
     } catch (e) {
       print(e);
@@ -89,7 +102,9 @@ class HistoryController extends GetxController {
 
       params['sort_coloumn'] = 'id';
       params['page'] = '1';
-      params['limit_per_page'] = '5';
+      params['limit_per_page'] = '10';
+      params['search_filed'] = dateToSendToApi.value;
+      params['invoice_number'] = invoiceNo.text;
 
       // API Calling
 
@@ -111,6 +126,14 @@ class HistoryController extends GetxController {
           historyList.value = getInvoiceDataList;
         }
 
+        // Save Data Input
+        invoiceNoSaveData = invoiceNo.text;
+        invoiceDateSaveData = dateToSendToApi.value;
+
+        // Clear Data Input Value
+        invoiceNo.clear();
+        formattedDate.value = '';
+
         // Loader
         isLoading.value = false;
       } else {
@@ -119,12 +142,20 @@ class HistoryController extends GetxController {
 
         historyList.value = [];
 
+        // Clear Data Input Value
+        invoiceNo.clear();
+        formattedDate.value = '';
+
         // Toaster Message
         toasterMessage(responseData['message'], error);
       }
     } catch (e) {
       // Loader
       isLoading.value = false;
+
+      // Clear Data Input Value
+      invoiceNo.clear();
+      formattedDate.value = '';
 
       historyList.value = [];
     }
@@ -143,9 +174,11 @@ class HistoryController extends GetxController {
       try {
         var params = Map<String, dynamic>();
 
-        params['limit_per_page'] = '5';
+        params['limit_per_page'] = '10';
         params['sort_coloumn'] = 'id';
         params['page'] = currentPage.toString();
+        params['search_filed'] = invoiceDateSaveData;
+        params['invoice_number'] = invoiceNoSaveData;
 
         // API Calling
 
@@ -200,6 +233,8 @@ class HistoryController extends GetxController {
         'sort_coloumn': 'id',
         'page': '1',
         'limit_per_page': '5',
+        'search_filed': dateToSendToApi.value,
+        'invoice_number': invoiceNo.text,
       };
 
       // API Calling
@@ -274,24 +309,114 @@ class HistoryController extends GetxController {
 
   // Download Invoice Function
 
-  void downloadInvoice() async {
-    isDownloadingInvoice.value = true;
+  void downloadInvoice(String invoiceId) async {
+    if (Get.isSnackbarOpen) {
+      return;
+    } else {
+      // Loader
+      appProgressBarIndicator();
 
-    // Simulate a download process
-    await Future.delayed(const Duration(seconds: 2));
+      if (!await requestStoragePermission()) {
+        isDownloadingInvoice.value = false;
+        Get.snackbar('Permission Denied', 'Storage permission is required.');
+        return;
+      }
 
-    isDownloadingInvoice.value = false;
+      final url = Environment.invoiceDownload;
+
+      try {
+        final headers = {'Content-Type': 'application/json'};
+        final response = await http.post(
+          Uri.parse(url),
+          headers: headers,
+          body: jsonEncode({'invoice_id': invoiceId}),
+        );
+
+        if (response.statusCode == 200) {
+          Uint8List bytes = response.bodyBytes;
+          Directory directory = Directory('/storage/emulated/0/Download');
+          final filePath = '${directory.path}/invoice_$invoiceId.pdf';
+
+          File file = File(filePath);
+          await file.writeAsBytes(bytes);
+          Get.back();
+          toasterMessage('Success, Invoice saved to Downloads.', success);
+        } else {
+          Get.back();
+          throw Exception('Failed to download invoice');
+        }
+      } catch (e) {
+        print(e.toString());
+        Get.back();
+      }
+    }
   }
 
   // Download Receipt Function
 
-  void downloadReceipt() async {
-    isDownloadingReceipt.value = true;
+  void downloadReceipt(String receiptId) async {
+    if (Get.isSnackbarOpen) {
+      return;
+    } else {
+      // Loader
+      appProgressBarIndicator();
 
-    // Simulate a download process
-    await Future.delayed(const Duration(seconds: 2));
+      if (!await requestStoragePermission()) {
+        isDownloadingReceipt.value = false;
+        Get.snackbar('Permission Denied', 'Storage permission is required.');
+        return;
+      }
 
-    isDownloadingReceipt.value = false;
+      final url = Environment.receiptDownload;
+
+      try {
+        final headers = {'Content-Type': 'application/json'};
+        final response = await http.post(
+          Uri.parse(url),
+          headers: headers,
+          body: jsonEncode({'recipe_id': receiptId}),
+        );
+
+        if (response.statusCode == 200) {
+          Uint8List bytes = response.bodyBytes;
+          Directory directory = Directory('/storage/emulated/0/Download');
+          final filePath = '${directory.path}/receipt_$receiptId.pdf';
+
+          File file = File(filePath);
+          await file.writeAsBytes(bytes);
+          Get.back();
+          toasterMessage('Success, Receipt saved to Downloads.', success);
+        } else {
+          Get.back();
+          throw Exception('Failed to download receipt');
+        }
+      } catch (e) {
+        print(e.toString());
+        Get.back();
+      }
+    }
+  }
+
+  // Permission Save File Function
+
+  Future<bool> requestStoragePermission() async {
+    if (Platform.isAndroid) {
+      if (await Permission.manageExternalStorage.isGranted) {
+        return true;
+      }
+
+      var status = await Permission.manageExternalStorage.request();
+      return status.isGranted;
+    } else {
+      return true; // No special permissions needed for iOS
+    }
+  }
+
+  // Reset Value for BottomSheet
+
+  void resetSearchValue() {
+    invoiceNo.clear();
+    formattedDate.value = '';
   }
 
   @override
