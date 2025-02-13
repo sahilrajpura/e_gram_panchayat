@@ -247,8 +247,6 @@ class HomeController extends GetxController {
         params['id'] = historyId.value!;
       }
 
-      print(params);
-
       // API Calling
 
       final response = await ApiServices.postPublicSingle(
@@ -301,8 +299,12 @@ class HomeController extends GetxController {
   // Edit History Data Details API Function
 
   Future<void> getEditHistoryData() async {
-    appProgressBarIndicator();
+    if (Get.isSnackbarOpen) return;
+
     try {
+      // Loader
+      appProgressBarIndicator();
+
       // Fetch the Products Details data
       final response = await ApiServices.postPublicSingle(
           '${Environment.editInvoiceData}/$historyId', {});
@@ -313,8 +315,6 @@ class HomeController extends GetxController {
       if (response.statusCode == 200 && responseData['status'] == 'success') {
         // API Data Save Variable
         historyEditData.value = responseData['data'] ?? {};
-
-        print(historyEditData);
 
         // Input Value patch
 
@@ -347,6 +347,7 @@ class HomeController extends GetxController {
         Get.back();
       } else {
         Get.back();
+
         // Toaster Message
         toasterMessage(responseData['message'], error);
       }

@@ -20,6 +20,8 @@ class HistoryInvoiceList extends StatelessWidget {
 
         controller: controller.scrollController,
         shrinkWrap: true,
+        physics: BouncingScrollPhysics(),
+        padding: EdgeInsets.zero,
         itemCount: controller.historyList
             .length, // Set the item count to the length of your data
         itemBuilder: (context, index) {
@@ -27,7 +29,8 @@ class HistoryInvoiceList extends StatelessWidget {
             children: [
               Container(
                 margin: EdgeInsets.only(
-                  bottom: Get.height / 37.8,
+                  top: Get.height / 75.6,
+                  bottom: Get.height / 75.6,
                 ),
                 padding: EdgeInsets.all(20),
                 decoration: BoxDecoration(
@@ -66,19 +69,17 @@ class HistoryInvoiceList extends StatelessWidget {
 
                             GestureDetector(
                               onTap: () {
-                                // Get.toNamed(AppRouter.home, arguments: {
-                                //   'historyId': controller.historyList[index]
-                                //           ['id']
-                                //       .toString(),
-                                // });
-
-                                Get.delete<
-                                    HomeController>(); // Clear the cached controller
-                                Get.toNamed(AppRouter.home, arguments: {
-                                  'historyId': controller.historyList[index]
-                                          ['id']
-                                      .toString(),
-                                });
+                                if (Get.isSnackbarOpen) {
+                                  return;
+                                } else {
+                                  Get.delete<
+                                      HomeController>(); // Clear the cached controller
+                                  Get.toNamed(AppRouter.home, arguments: {
+                                    'historyId': controller.historyList[index]
+                                            ['id']
+                                        .toString(),
+                                  });
+                                }
                               },
                               child: Image.asset(
                                   width: Get.height / 37.8,
