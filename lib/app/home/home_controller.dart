@@ -11,7 +11,7 @@ import 'package:intl/intl.dart';
 
 class HomeController extends GetxController {
   // Checkbox Variable
-  RxBool cashCheckbox = true.obs;
+  RxBool cashCheckbox = false.obs;
   RxBool chequeCheckbox = false.obs;
 
   // Date Picker Variable
@@ -225,7 +225,14 @@ class HomeController extends GetxController {
       appProgressBarIndicator();
 
       // Determine the payment method
-      String paymentMethod = cashCheckbox.value ? 'cash' : 'cheque';
+      // String paymentMethod = cashCheckbox.value ? 'cash' : 'cheque';
+
+      // Determine the payment method
+      String getPaymentMethod() {
+        if (cashCheckbox.value) return 'cash';
+        if (chequeCheckbox.value) return 'cheque';
+        return ''; // Default empty value if none is selected
+      }
 
       // Params Pass For API
       var params = {
@@ -236,7 +243,7 @@ class HomeController extends GetxController {
         'description_price_2': decTwo.text,
         'description_price_3': decThree.text,
         'description_price_4': decFour.text,
-        'payment_method': paymentMethod,
+        'payment_method': getPaymentMethod(),
         'cheque_no': chequeNo.text,
         'bank_name': bankName.text,
         'cheque_date': formattedDate.value,
@@ -246,6 +253,8 @@ class HomeController extends GetxController {
       if (historyId.value != null && historyId.value!.isNotEmpty) {
         params['id'] = historyId.value!;
       }
+
+      print(params);
 
       // API Calling
 

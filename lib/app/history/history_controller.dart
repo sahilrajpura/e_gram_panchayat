@@ -354,6 +354,49 @@ class HistoryController extends GetxController {
   //   }
   // }
 
+  // void downloadInvoice(String invoiceId) async {
+  //   if (Get.isSnackbarOpen) {
+  //     return;
+  //   } else {
+  //     // Loader
+  //     appProgressBarIndicator();
+
+  //     final url = Environment.invoiceDownload;
+
+  //     try {
+  //       final headers = {
+  //         'Content-Type': 'application/json',
+  //       };
+
+  //       final response = await http.post(
+  //         Uri.parse(url),
+  //         headers: headers,
+  //         body: jsonEncode({'invoice_id': invoiceId}),
+  //       );
+
+  //       if (response.statusCode == 200) {
+  //         Uint8List bytes = response.bodyBytes;
+  //         final directory = await getApplicationDocumentsDirectory();
+  //         final filePath = '${directory.path}/invoice_$invoiceId.pdf';
+
+  //         File file = File(filePath);
+  //         await file.writeAsBytes(bytes);
+
+  //         Get.back();
+
+  //         await OpenFile.open(filePath);
+  //       } else {
+  //         Get.back();
+  //         // throw Exception('Failed to download invoice');
+
+  //         toasterMessage('Failed to download invoice', error);
+  //       }
+  //     } catch (e) {
+  //       print(e.toString());
+  //     }
+  //   }
+  // }
+
   void downloadInvoice(String invoiceId) async {
     if (Get.isSnackbarOpen) {
       return;
@@ -377,7 +420,10 @@ class HistoryController extends GetxController {
         if (response.statusCode == 200) {
           Uint8List bytes = response.bodyBytes;
           final directory = await getApplicationDocumentsDirectory();
-          final filePath = '${directory.path}/invoice_$invoiceId.pdf';
+
+          // Generate timestamp-based filename
+          final filePath =
+              '${directory.path}/invoice_${invoiceId}_${DateTime.now().millisecondsSinceEpoch}.pdf';
 
           File file = File(filePath);
           await file.writeAsBytes(bytes);
@@ -387,11 +433,10 @@ class HistoryController extends GetxController {
           await OpenFile.open(filePath);
         } else {
           Get.back();
-          // throw Exception('Failed to download invoice');
-
           toasterMessage('Failed to download invoice', error);
         }
       } catch (e) {
+        Get.back();
         print(e.toString());
       }
     }
@@ -465,7 +510,10 @@ class HistoryController extends GetxController {
         if (response.statusCode == 200) {
           Uint8List bytes = response.bodyBytes;
           final directory = await getApplicationDocumentsDirectory();
-          final filePath = '${directory.path}/receipt_$receiptId.pdf';
+          // final filePath = '${directory.path}/receipt_$receiptId.pdf';
+          // Generate timestamp-based filename
+          final filePath =
+              '${directory.path}/receipt_${receiptId}_${DateTime.now().millisecondsSinceEpoch}.pdf';
 
           File file = File(filePath);
           await file.writeAsBytes(bytes);
