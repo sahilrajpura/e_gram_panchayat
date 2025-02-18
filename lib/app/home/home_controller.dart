@@ -254,8 +254,6 @@ class HomeController extends GetxController {
         params['id'] = historyId.value!;
       }
 
-      print(params);
-
       // API Calling
 
       final response = await ApiServices.postPublicSingle(
